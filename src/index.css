@@ -1,0 +1,328 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 45 30% 96%;
+
+    --card: 220 15% 11%;
+    --card-foreground: 45 30% 96%;
+
+    --popover: 220 15% 13%;
+    --popover-foreground: 45 30% 96%;
+
+    --primary: 43 74% 55%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 45 20% 85%;
+
+    --muted: 220 12% 18%;
+    --muted-foreground: 45 10% 55%;
+
+    --accent: 43 50% 20%;
+    --accent-foreground: 43 74% 70%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 12% 18%;
+    --input: 220 12% 20%;
+    --ring: 43 74% 55%;
+
+    --radius: 0.625rem;
+
+    /* Custom tokens */
+    --success: 145 50% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 15% 8%;
+    --info: 215 70% 55%;
+    --info-foreground: 0 0% 100%;
+
+    /* Gold palette */
+    --gold: 43 74% 55%;
+    --gold-light: 43 60% 70%;
+    --gold-dark: 43 80% 40%;
+    --gold-muted: 43 30% 25%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 55%) 0%, hsl(35 80% 45%) 50%, hsl(43 74% 55%) 100%);
+    --gradient-gold-subtle: linear-gradient(135deg, hsl(43 50% 20%) 0%, hsl(43 40% 15%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(220 15% 13%) 0%, hsl(220 15% 10%) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(220 15% 8%) 0%, hsl(220 20% 5%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 4px 12px -2px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 12px 24px -4px hsl(0 0% 0% / 0.5);
+    --shadow-gold: 0 4px 20px -4px hsl(43 74% 55% / 0.25);
+    --shadow-card: 0 2px 8px 0 hsl(0 0% 0% / 0.3), inset 0 1px 0 0 hsl(45 30% 96% / 0.03);
+    --shadow-card-hover: 0 8px 32px -8px hsl(43 74% 55% / 0.2), inset 0 1px 0 0 hsl(43 74% 55% / 0.1);
+
+    --sidebar-background: 220 15% 10%;
+    --sidebar-foreground: 45 30% 90%;
+    --sidebar-primary: 43 74% 55%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 12% 16%;
+    --sidebar-accent-foreground: 45 30% 90%;
+    --sidebar-border: 220 12% 18%;
+    --sidebar-ring: 43 74% 55%;
+  }
+
+  .dark {
+    --background: 220 15% 8%;
+    --foreground: 45 30% 96%;
+    --card: 220 15% 11%;
+    --card-foreground: 45 30% 96%;
+    --popover: 220 15% 13%;
+    --popover-foreground: 45 30% 96%;
+    --primary: 43 74% 55%;
+    --primary-foreground: 220 15% 8%;
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 45 20% 85%;
+    --muted: 220 12% 18%;
+    --muted-foreground: 45 10% 55%;
+    --accent: 43 50% 20%;
+    --accent-foreground: 43 74% 70%;
+    --border: 220 12% 18%;
+    --input: 220 12% 20%;
+    --ring: 43 74% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--gradient-dark);
+    min-height: 100vh;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    @apply rounded-xl border border-border relative overflow-hidden;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+
+  .card-elevated::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(43 74% 55% / 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: hsl(43 74% 55% / 0.2);
+  }
+
+  .card-elevated:hover::before {
+    opacity: 1;
+  }
+
+  .preset-card {
+    @apply relative p-4 rounded-lg border cursor-pointer transition-all duration-300;
+    background: hsl(220 15% 13%);
+    border-color: hsl(220 12% 20%);
+  }
+
+  .preset-card:hover {
+    border-color: hsl(43 74% 55% / 0.4);
+    background: hsl(220 15% 15%);
+  }
+
+  .preset-card.selected {
+    border-color: hsl(var(--primary));
+    background: hsl(43 50% 20% / 0.3);
+  }
+
+  .preset-card.selected::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(--gradient-gold);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .badge-stable {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+    background: hsl(145 50% 45% / 0.15);
+    color: hsl(145 50% 60%);
+    border: 1px solid hsl(145 50% 45% / 0.3);
+  }
+
+  .badge-medium {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+    background: hsl(215 70% 55% / 0.15);
+    color: hsl(215 70% 70%);
+    border: 1px solid hsl(215 70% 55% / 0.3);
+  }
+
+  .badge-advanced {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+    background: hsl(43 74% 55% / 0.15);
+    color: hsl(43 74% 70%);
+    border: 1px solid hsl(43 74% 55% / 0.3);
+  }
+
+  .output-box {
+    @apply p-5 rounded-lg font-mono text-sm leading-relaxed;
+    background: hsl(220 15% 6%);
+    border: 1px solid hsl(220 12% 15%);
+  }
+
+  .gradient-text {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .btn-copy {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 rounded-lg font-semibold transition-all duration-300;
+    background: var(--gradient-gold);
+    color: hsl(220 15% 8%);
+    box-shadow: var(--shadow-gold);
+  }
+
+  .btn-copy:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px -4px hsl(43 74% 55% / 0.35);
+  }
+
+  .btn-copy:active {
+    transform: translateY(0);
+  }
+
+  .section-title {
+    @apply flex items-center gap-3 text-xl font-semibold mb-5;
+    font-family: 'Playfair Display', serif;
+    color: hsl(var(--foreground));
+  }
+
+  .section-title::before {
+    @apply w-1 h-6 rounded-full;
+    content: '';
+    background: var(--gradient-gold);
+  }
+
+  .gold-glow {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .category-pill {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-300;
+    background: hsl(220 12% 16%);
+    color: hsl(45 20% 70%);
+    border: 1px solid transparent;
+  }
+
+  .category-pill:hover {
+    background: hsl(220 12% 20%);
+    border-color: hsl(43 74% 55% / 0.3);
+  }
+
+  .category-pill.active {
+    background: hsl(43 50% 20%);
+    color: hsl(43 74% 70%);
+    border-color: hsl(43 74% 55% / 0.5);
+  }
+
+  .luxury-input {
+    @apply rounded-lg px-4 py-3 text-sm transition-all duration-300;
+    background: hsl(220 15% 10%);
+    border: 1px solid hsl(220 12% 20%);
+    color: hsl(var(--foreground));
+  }
+
+  .luxury-input:focus {
+    outline: none;
+    border-color: hsl(43 74% 55% / 0.5);
+    box-shadow: 0 0 0 3px hsl(43 74% 55% / 0.1);
+  }
+
+  .luxury-input::placeholder {
+    color: hsl(45 10% 40%);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      opacity: 0.5;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .text-gold {
+    color: hsl(43 74% 55%);
+  }
+
+  .text-gold-light {
+    color: hsl(43 60% 70%);
+  }
+
+  .bg-gold-subtle {
+    background: hsl(43 50% 20% / 0.3);
+  }
+
+  .border-gold {
+    border-color: hsl(43 74% 55%);
+  }
+
+  .border-gold-subtle {
+    border-color: hsl(43 74% 55% / 0.3);
+  }
+}
